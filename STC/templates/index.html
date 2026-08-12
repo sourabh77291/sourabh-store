@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sourabh Trading Company | Wholesale & Kirana Store Since 1945 | Raibag</title>
+    <meta name="description" content="Order fresh Sugar, Edible Oils, Pulses & Dal, Pooja Essentials, Dry Fruits, and Detergents online from Sourabh Trading Company, Raibag. Ph: 8746578568.">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Royal Emerald Green & Gold Glassmorphism CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        #editProductModal {
+            z-index: 9999 !important;
+        }
+        .order-summary-box {
+            background: rgba(6, 78, 59, 0.06);
+            border: 1.5px dashed var(--primary);
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            margin: 14px 0;
+            font-size: 0.92rem;
+        }
+        .order-summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .order-summary-row.grand-total {
+            border-top: 1px solid var(--border);
+            padding-top: 8px;
+            margin-top: 6px;
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="top-bar">
+        <div class="top-bar-info">
+            <span><i class="fa-solid fa-location-dot" style="color: var(--gold-light);"></i> Near Anekal, Raibag, Karnataka - 591317</span>
+            <span><i class="fa-solid fa-phone" style="color: var(--gold-light);"></i> Call / WhatsApp: +91 8746578568</span>
+            <span><i class="fa-solid fa-award" style="color: var(--gold-light);"></i> Trusted Kirana Legacy Since 1945</span>
+        </div>
+        <div class="top-bar-right">
+            <span><i class="fa-solid fa-volume-high" style="color: var(--gold-light);"></i> Auto Audio Greeting Active</span>
+        </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <header class="header">
+        <div class="navbar">
+            <a href="#" class="brand">
+                <!-- Custom SVG Logo Emblem -->
+                <div class="brand-emblem-svg">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L15 8H9L12 2Z" fill="#FBBF24"/>
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 17.5228 6.47715 22 12 22Z" stroke="#FBBF24" stroke-width="2"/>
+                        <path d="M7 13L10 17L17 9" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1 id="headerStoreName">Sourabh Trading Company</h1>
+                    <span id="headerStoreTagline"><i class="fa-solid fa-crown"></i> Wholesale & Kirana • Estd. 1945</span>
+                </div>
+            </a>
+
+            <!-- Search Box -->
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search Sugar, Edible Oils, Dals, Pooja Items, Detergents...">
+            </div>
+
+            <!-- Nav Actions -->
+            <div class="nav-actions">
+                <button class="btn-audio-greet" id="playAudioGreetBtn">
+                    <i class="fa-solid fa-volume-high"></i> Namaskara Audio
+                </button>
+                <button class="btn-owner-portal" id="openAdminBtn">
+                    <i class="fa-solid fa-user-shield"></i> <span id="adminBtnLabel">🔒 Owner Portal</span>
+                </button>
+                <button class="btn-cart-trigger" id="openCartBtn">
+                    <i class="fa-solid fa-basket-shopping"></i> Cart
+                    <span class="cart-count-badge" id="cartBadgeCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h2>Pure Kirana Staples & Oils Delivered to Your Doorstep</h2>
+                <p>Order Grade-A Sugar, 100% Pure Edible Oils, Premium Latur Dals, Traditional Pooja Essentials, Hand-picked Dry Fruits, and Household Detergents at Genuine Wholesale Prices.</p>
+                <div class="hero-badges">
+                    <div class="hero-badge"><i class="fa-solid fa-certificate" style="color: var(--gold-light);"></i> 100% Pure & Unadulterated</div>
+                    <div class="hero-badge"><i class="fa-solid fa-tags" style="color: var(--gold-light);"></i> Direct Wholesale Rates</div>
+                    <div class="hero-badge"><i class="fa-solid fa-shield-halved" style="color: var(--gold-light);"></i> 80+ Years of Trust</div>
+                </div>
+            </div>
+            <div class="store-card-hero">
+                <h3><i class="fa-solid fa-store"></i> Store Details</h3>
+                <ul class="store-info-list">
+                    <li><i class="fa-solid fa-building-user"></i> <strong>Name:</strong> <span id="heroStoreName">Sourabh Trading Company</span></li>
+                    <li><i class="fa-solid fa-phone"></i> <strong>Phone:</strong> <span id="heroStorePhone">8746578568</span></li>
+                    <li><i class="fa-solid fa-location-dot"></i> <strong>Address:</strong> <span id="heroStoreAddress">Near Anekal, Raibag, Karnataka</span></li>
+                    <li><i class="fa-solid fa-calendar-check"></i> <strong>Established:</strong> <span id="heroStoreEst">Since 1945</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filter Bar -->
+    <section class="categories-section">
+        <div class="section-header">
+            <h3 class="section-title"><i class="fa-solid fa-layer-group"></i> Explore Store Categories</h3>
+        </div>
+        <div class="category-pills" id="categoryPillsContainer">
+            <button class="category-pill active" data-category="all">🛒 All Items</button>
+        </div>
+    </section>
+
+    <!-- Main Product Catalog -->
+    <main class="main-layout">
+        <div class="section-header" style="margin-bottom: 22px;">
+            <h3 class="section-title" id="productsHeading"><i class="fa-solid fa-boxes-stacked"></i> Kirana Product Catalog</h3>
+            <span id="productsCountText" style="color: var(--slate); font-weight: 700;">Loading items...</span>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <div style="grid-column: 1/-1; text-align: center; padding: 50px;">
+                <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary);"></i>
+                <p style="margin-top: 10px; color: var(--slate);">Loading products from Sourabh Trading Company...</p>
+            </div>
+        </div>
+
+        <!-- About Store Section -->
+        <section class="about-section" id="aboutSection">
+            <div class="about-header">
+                <h3>About Sourabh Trading Company</h3>
+                <p id="aboutTextContent">Established in 1945, Sourabh Trading Company has been serving the families of Raibag and Anekal with uncompromised quality and honesty for over eight decades. We offer pure unadulterated edible oils, premium pulses & dals, traditional pooja essentials, hand-picked dry fruits, grade-A sugars, and trusted household detergents right at wholesale prices.</p>
+            </div>
+
+            <div class="about-features-grid">
+                <div class="about-feature-card">
+                    <div class="feature-icon-circle"><i class="fa-solid fa-award"></i></div>
+                    <h4>80+ Years Legacy</h4>
+                    <p>Serving Raibag & Anekal since 1945 with trust and integrity.</p>
+                </div>
+                <div class="about-feature-card">
+                    <div class="feature-icon-circle"><i class="fa-solid fa-droplet"></i></div>
+                    <h4>100% Pure Oils</h4>
+                    <p>Cold pressed & unadulterated edible oils & pure cow ghee.</p>
+                </div>
+                <div class="about-feature-card">
+                    <div class="feature-icon-circle"><i class="fa-solid fa-tags"></i></div>
+                    <h4>Wholesale Rates</h4>
+                    <p>Direct farm sourcing ensuring genuine wholesale prices.</p>
+                </div>
+                <div class="about-feature-card">
+                    <div class="feature-icon-circle"><i class="fa-solid fa-truck-fast"></i></div>
+                    <h4>Fast Delivery</h4>
+                    <p>Free home delivery to Anekal, Raibag and nearby locations.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fast Web Order Box Container -->
+        <section class="fast-order-section" id="fastOrderSection">
+            <div class="fast-order-container">
+                <div class="fast-order-info">
+                    <h3><i class="fa-solid fa-box-open"></i> Direct Order Box</h3>
+                    <p>Place your order directly in this order box! Add grocery items to your cart and submit here to generate your commercial Tax Invoice and instant WhatsApp dispatch.</p>
+                    <div style="display: flex; gap: 16px; font-weight: 700;">
+                        <span><i class="fa-solid fa-circle-check" style="color: var(--gold-light);"></i> Instant Invoice</span>
+                        <span><i class="fa-solid fa-circle-check" style="color: var(--gold-light);"></i> Pay on Delivery</span>
+                    </div>
+                </div>
+                <div class="fast-order-box-card">
+                    <h4><i class="fa-solid fa-truck-ramp-box"></i> Complete Order in Box</h4>
+                    <form id="fastOrderForm">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="fastCustName" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Mobile Phone Number *</label>
+                            <input type="tel" id="fastCustPhone" class="form-control" placeholder="10-digit mobile number" required pattern="[0-9]{10}">
+                        </div>
+                        <div class="form-group">
+                            <label>Delivery Address (Anekal / Raibag area) *</label>
+                            <textarea id="fastCustAddress" class="form-control" rows="2" placeholder="House number, landmark, village address..." required></textarea>
+                        </div>
+
+                        <!-- LIVE ORDER TOTAL BREAKDOWN BOX -->
+                        <div class="order-summary-box">
+                            <div class="order-summary-row">
+                                <span>Total Cart Items:</span>
+                                <strong id="fastOrderItemsCount">0 items</strong>
+                            </div>
+                            <div class="order-summary-row">
+                                <span>Subtotal Amount:</span>
+                                <span id="fastOrderSubtotal">₹0.00</span>
+                            </div>
+                            <div class="order-summary-row" style="color: green;">
+                                <span>Savings Discount:</span>
+                                <span id="fastOrderDiscount">-₹0.00</span>
+                            </div>
+                            <div class="order-summary-row grand-total">
+                                <span>Order Total Amount:</span>
+                                <span id="fastOrderGrandTotal">₹0.00</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-checkout">
+                            Submit Order in Box & Send to WhatsApp <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cartOverlay">
+        <div class="cart-drawer">
+            <div class="cart-header">
+                <h3><i class="fa-solid fa-basket-shopping"></i> Grocery Basket</h3>
+                <button class="btn-close-cart" id="closeCartBtn">&times;</button>
+            </div>
+            <div class="cart-body" id="cartItemsContainer">
+                <!-- Cart Items -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total-row">
+                    <span>Order Total Amount:</span>
+                    <span id="cartTotalAmount">₹0.00</span>
+                </div>
+                <button class="btn-checkout" id="proceedCheckoutBtn">
+                    Proceed to Order & Invoice <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Checkout Modal -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-file-invoice"></i> Finalize Order & Tax Invoice</h3>
+                <button class="btn-modal-close" id="closeCheckoutBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-user"></i> Full Name *</label>
+                        <input type="text" id="custName" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-phone"></i> Mobile Phone Number *</label>
+                        <input type="tel" id="custPhone" class="form-control" placeholder="10-digit mobile number" required pattern="[0-9]{10}">
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-house-user"></i> Delivery Address (Anekal / Raibag) *</label>
+                        <textarea id="custAddress" class="form-control" rows="3" placeholder="Door number, landmark, village address..." required></textarea>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-truck"></i> Delivery Option</label>
+                            <select id="deliveryType" class="form-control">
+                                <option value="Home Delivery">Home Delivery (FREE)</option>
+                                <option value="Shop Pickup">Shop Self-Pickup</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-wallet"></i> Payment Method</label>
+                            <select id="paymentMethod" class="form-control">
+                                <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+                                <option value="UPI QR / Google Pay / PhonePe">UPI QR / PhonePe</option>
+                                <option value="Pay at Store">Pay at Shop</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- LIVE CHECKOUT ORDER TOTAL BREAKDOWN BOX -->
+                    <div class="order-summary-box">
+                        <div class="order-summary-row">
+                            <span>Selected Items:</span>
+                            <strong id="checkoutItemsCount">0 items</strong>
+                        </div>
+                        <div class="order-summary-row">
+                            <span>Subtotal:</span>
+                            <span id="checkoutSubtotal">₹0.00</span>
+                        </div>
+                        <div class="order-summary-row" style="color: green;">
+                            <span>Savings Discount:</span>
+                            <span id="checkoutDiscount">-₹0.00</span>
+                        </div>
+                        <div class="order-summary-row grand-total">
+                            <span>Order Total Payable:</span>
+                            <span id="checkoutGrandTotal">₹0.00</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-checkout" style="margin-top: 10px;">
+                        Confirm & Send Order to WhatsApp <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formal Tax Invoice & Post-Order Modal -->
+    <div class="modal-overlay" id="greetingModal">
+        <div class="modal-card" style="max-width: 780px;">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-file-invoice-dollar"></i> Commercial Tax Invoice & Confirmation</h3>
+                <button class="btn-modal-close" id="closeGreetingBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 16px;">
+                    <h3 style="font-family: var(--font-heading); color: var(--primary); font-size: 1.6rem;" id="greetingTitleText">Dhanyawad! 🙏</h3>
+                    <p style="color: var(--slate);" id="greetingSubtitleText">Sourabh Trading Company (Since 1945) warmly appreciates your order!</p>
+                </div>
+
+                <!-- Commercial Tax Invoice Box -->
+                <div class="formal-invoice-card" id="formalInvoiceCard">
+                    <div class="invoice-header-grid">
+                        <div class="invoice-company-info">
+                            <h2 id="invStoreName">SOURABH TRADING COMPANY</h2>
+                            <p style="font-size: 0.85rem; color: #475569;">Wholesale & Retail Kirana Merchant • Estd. 1945</p>
+                            <p style="font-size: 0.85rem; color: #475569;" id="invStoreAddress">Near Anekal, Raibag, Karnataka - 591317</p>
+                            <p style="font-size: 0.85rem; color: #475569;">Phone: <strong id="invStorePhone">8746578568</strong></p>
+                        </div>
+                        <div class="invoice-meta-box">
+                            <h3 style="color: var(--primary); font-family: var(--font-heading);">COMMERCIAL TAX INVOICE</h3>
+                            <p><strong>Invoice No:</strong> <span id="invNumber">INV-STC-1945-10001</span></p>
+                            <p><strong>Order No:</strong> <span id="invOrderNumber">STC-10001</span></p>
+                            <p><strong>Date & Time:</strong> <span id="invDate">-</span></p>
+                        </div>
+                    </div>
+
+                    <div class="invoice-bill-to">
+                        <div>
+                            <strong style="color: var(--primary);">CUSTOMER DETAILS (BILL TO):</strong>
+                            <div>Name: <span id="invCustName">-</span></div>
+                            <div>Phone: <span id="invCustPhone">-</span></div>
+                        </div>
+                        <div>
+                            <strong style="color: var(--primary);">DELIVERY & PAYMENT:</strong>
+                            <div>Address: <span id="invCustAddress">-</span></div>
+                            <div>Method: <span id="invPayment">-</span></div>
+                        </div>
+                    </div>
+
+                    <table class="invoice-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px;">#</th>
+                                <th>Item Description</th>
+                                <th>Unit Pack</th>
+                                <th>Rate (₹)</th>
+                                <th>Qty</th>
+                                <th>Amount (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invItemsTableBody">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                        <div class="stamp-box">
+                            SOURABH TRADING COMPANY<br>
+                            <span style="font-size: 0.75rem; font-weight: 600;">VERIFIED PURE KIRANA • RAIBAG</span>
+                        </div>
+                        <div class="invoice-totals-box">
+                            <div class="invoice-totals-row">
+                                <span>Subtotal:</span>
+                                <span id="invSubtotal">₹0.00</span>
+                            </div>
+                            <div class="invoice-totals-row" style="color: green;">
+                                <span>Savings Discount:</span>
+                                <span id="invDiscount">-₹0.00</span>
+                            </div>
+                            <div class="invoice-totals-row">
+                                <span>Delivery Fee:</span>
+                                <span style="color: green; font-weight: 700;">FREE</span>
+                            </div>
+                            <div class="invoice-totals-row grand-total">
+                                <span>Grand Total:</span>
+                                <span id="invGrandTotal">₹0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="greeting-actions">
+                    <button class="btn-checkout" onclick="window.print()" style="background: #334155;">
+                        <i class="fa-solid fa-print"></i> Print / Download PDF Invoice
+                    </button>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <a href="#" id="sendOwnerWhatsappBtn" target="_blank" class="btn-whatsapp">
+                            <i class="fa-brands fa-whatsapp"></i> Send to Shop Owner (Sourabh)
+                        </a>
+                        <a href="#" id="sendCustWhatsappBtn" target="_blank" class="btn-whatsapp" style="background: #0284c7;">
+                            <i class="fa-brands fa-whatsapp"></i> Send to Customer Phone
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Owner Portal Modal -->
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal-card" style="max-width: 980px;">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-user-shield"></i> Owner Portal - Sourabh Trading Company</h3>
+                <button class="btn-modal-close" id="closeAdminBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Owner Security Verification View -->
+                <div id="adminLoginSection">
+                    <div style="text-align: center; margin-bottom: 24px;">
+                        <div class="feature-icon-circle"><i class="fa-solid fa-lock"></i></div>
+                        <h4 style="font-family: var(--font-heading); font-size: 1.45rem; color: var(--primary-dark);">Owner Security Verification</h4>
+                        <p style="color: var(--slate); font-size: 0.92rem; max-width: 520px; margin: 8px auto 0;">Access Restricted: Only Sourabh (Owner) has permissions to modify product prices, categories, shop details, and customer tax invoices.</p>
+                    </div>
+                    <form id="adminLoginForm" style="max-width: 400px; margin: 0 auto;">
+                        <div class="form-group">
+                            <label style="font-weight: 700; color: var(--primary-dark);">Owner Password</label>
+                            <input type="password" id="adminPasswordInput" class="form-control" placeholder="Enter owner password" required style="border: 2px solid var(--primary); padding: 12px;">
+                        </div>
+                        <button type="submit" class="btn-checkout" style="margin-top: 10px;">Authenticate Owner Access <i class="fa-solid fa-key"></i></button>
+                    </form>
+                </div>
+
+                <!-- Owner Dashboard View -->
+                <div id="adminDashboardSection" style="display: none;">
+                    <div style="display: flex; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 20px; overflow-x: auto;">
+                        <button class="btn-owner-portal active" id="tabAdminProductsBtn"><i class="fa-solid fa-boxes-stacked"></i> Inventory & Prices</button>
+                        <button class="btn-owner-portal" id="tabAdminCatBtn"><i class="fa-solid fa-tags"></i> Manage Categories (Editable)</button>
+                        <button class="btn-owner-portal" id="tabAdminAddBtn"><i class="fa-solid fa-plus-circle"></i> Add New Product</button>
+                        <button class="btn-owner-portal" id="tabAdminStoreBtn"><i class="fa-solid fa-store"></i> Edit Store Credentials</button>
+                        <button class="btn-owner-portal" id="tabAdminOrdersBtn"><i class="fa-solid fa-receipt"></i> Tax Invoices & Orders</button>
+                        <button class="btn-owner-portal" id="adminLogoutBtn" style="margin-left: auto; color: #ef4444; border-color: #fca5a5;"><i class="fa-solid fa-right-from-bracket"></i> Owner Logout</button>
+                    </div>
+
+                    <!-- Sub tab 1: Manage Products -->
+                    <div id="adminTabProducts">
+                        <div style="margin-bottom: 16px;">
+                            <input type="text" id="adminProductFilterInput" class="form-control" placeholder="Filter items by name or category...">
+                        </div>
+                        <div style="max-height: 480px; overflow-y: auto;">
+                            <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
+                                <thead>
+                                    <tr style="background: #f1f5f9; text-align: left; border-bottom: 2.5px solid var(--primary);">
+                                        <th style="padding: 10px; width: 25%;">Item Name & Photo SVG</th>
+                                        <th style="padding: 10px; width: 15%;">Category</th>
+                                        <th style="padding: 10px; width: 10%;">Unit</th>
+                                        <th style="padding: 10px; width: 12%; color: #64748b;">MRP (₹)</th>
+                                        <th style="padding: 10px; width: 12%; color: var(--primary-dark); font-weight: 900;">Selling Price (₹)</th>
+                                        <th style="padding: 10px; width: 12%;">Stock Status</th>
+                                        <th style="padding: 10px; width: 14%;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminProductsTableBody">
+                                    <!-- Populated via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Sub tab 2: EDITABLE CATEGORY MANAGEMENT -->
+                    <div id="adminTabCat" style="display: none;">
+                        <div style="background: #f8fafc; border: 1.5px solid var(--border); padding: 18px; border-radius: 12px; margin-bottom: 20px;">
+                            <h4 style="color: var(--primary-dark); font-family: var(--font-heading); margin-bottom: 12px;"><i class="fa-solid fa-plus-circle"></i> Add New Category</h4>
+                            <form id="adminAddCategoryForm" style="display: flex; gap: 12px; align-items: flex-end;">
+                                <div style="flex: 2;">
+                                    <label style="font-size: 0.85rem; font-weight: 700;">Category Name *</label>
+                                    <input type="text" id="newCatName" class="form-control" placeholder="e.g. Cold Drinks & Beverages" required>
+                                </div>
+                                <div style="flex: 1;">
+                                    <label style="font-size: 0.85rem; font-weight: 700;">Icon Emoji *</label>
+                                    <input type="text" id="newCatIcon" class="form-control" placeholder="🥤" value="🛒" required>
+                                </div>
+                                <button type="submit" class="btn-checkout" style="width: auto; padding: 10px 20px;">Add Category</button>
+                            </form>
+                        </div>
+
+                        <h4 style="color: var(--primary-dark); font-family: var(--font-heading); margin-bottom: 12px;"><i class="fa-solid fa-list-check"></i> Edit Store Categories</h4>
+                        <div style="max-height: 380px; overflow-y: auto;">
+                            <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
+                                <thead>
+                                    <tr style="background: #f1f5f9; text-align: left; border-bottom: 2px solid var(--primary);">
+                                        <th style="padding: 10px; width: 10%;">ID</th>
+                                        <th style="padding: 10px; width: 15%;">Icon Emoji</th>
+                                        <th style="padding: 10px; width: 45%;">Category Name</th>
+                                        <th style="padding: 10px; width: 30%;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminCategoriesTableBody">
+                                    <!-- Populated via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Sub tab 3: Add New Product -->
+                    <div id="adminTabAdd" style="display: none;">
+                        <form id="adminAddProductForm">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                                <div class="form-group">
+                                    <label>Product Name *</label>
+                                    <input type="text" id="newProdName" class="form-control" placeholder="e.g. Pure Groundnut Oil" required>
+                                </div>
+                                <div class="form-group">
+                                    <label style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span>Category *</span>
+                                        <button type="button" onclick="switchAdminSubTab('cat')" style="background: none; border: none; font-size: 0.78rem; color: var(--primary); font-weight: 800; cursor: pointer;">+ Add New Category</button>
+                                    </label>
+                                    <select id="newProdCategory" class="form-control" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Unit / Pack Size *</label>
+                                    <input type="text" id="newProdUnit" class="form-control" placeholder="e.g. 1 kg / 1 Litre" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Selling Price (₹) *</label>
+                                    <input type="number" step="0.01" id="newProdPrice" class="form-control" placeholder="150" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>MRP Price (₹)</label>
+                                    <input type="number" step="0.01" id="newProdMrp" class="form-control" placeholder="170">
+                                </div>
+                                <div class="form-group">
+                                    <label>Photo SVG / Image URL</label>
+                                    <input type="text" id="newProdImage" class="form-control" placeholder="Image URL">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-checkout">Save Product to Inventory</button>
+                        </form>
+                    </div>
+
+                    <!-- Sub tab 4: Edit Store Info -->
+                    <div id="adminTabStore" style="display: none;">
+                        <form id="adminStoreInfoForm">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                                <div class="form-group">
+                                    <label>Shop Name</label>
+                                    <input type="text" id="editStoreName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="text" id="editStorePhone" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Address</label>
+                                    <input type="text" id="editStoreAddress" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Established Year</label>
+                                    <input type="text" id="editStoreEst" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>About Store Story</label>
+                                <textarea id="editStoreAbout" class="form-control" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Change Owner Password (Leave blank to keep current)</label>
+                                <input type="password" id="editAdminPassword" class="form-control" placeholder="New Password">
+                            </div>
+                            <button type="submit" class="btn-checkout">Update Credentials</button>
+                        </form>
+                    </div>
+
+                    <!-- Sub tab 5: View Orders -->
+                    <div id="adminTabOrders" style="display: none;">
+                        <div style="max-height: 450px; overflow-y: auto;" id="adminOrdersContainer">
+                            <p style="color: var(--slate);">Loading tax invoices...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OWNER EDIT PRODUCT MODAL -->
+    <div class="modal-overlay" id="editProductModal">
+        <div class="modal-card" style="max-width: 650px;">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-pen-to-square"></i> Edit Product Details</h3>
+                <button class="btn-modal-close" id="closeEditProductBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editProductForm">
+                    <input type="hidden" id="editProdId">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                        <div class="form-group" style="grid-column: 1/-1;">
+                            <label>Product Name *</label>
+                            <input type="text" id="editProdName" class="form-control" required placeholder="e.g. Refined White Sugar">
+                        </div>
+                        <div class="form-group">
+                            <label style="display: flex; justify-content: space-between; align-items: center;">
+                                <span>Category *</span>
+                                <button type="button" onclick="document.getElementById('editProductModal').classList.remove('open'); switchAdminSubTab('cat');" style="background: none; border: none; font-size: 0.78rem; color: var(--primary); font-weight: 800; cursor: pointer;">+ Add New Category</button>
+                            </label>
+                            <select id="editProdCategory" class="form-control" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Unit / Pack Size *</label>
+                            <input type="text" id="editProdUnit" class="form-control" required placeholder="e.g. 1 kg / 1 Litre">
+                        </div>
+                        <div class="form-group">
+                            <label>Selling Price (₹) *</label>
+                            <input type="number" step="0.01" id="editProdPrice" class="form-control" required placeholder="150">
+                        </div>
+                        <div class="form-group">
+                            <label>MRP Price (₹) *</label>
+                            <input type="number" step="0.01" id="editProdMrp" class="form-control" required placeholder="170">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Photo SVG Code / Image URL *</label>
+                        <textarea id="editProdImage" class="form-control" rows="2" required placeholder="Image URL or SVG data"></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 20px; margin-bottom: 20px;">
+                        <label style="display: flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer;">
+                            <input type="checkbox" id="editProdInStock" style="width: 18px; height: 18px;"> Item Available In Stock
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer;">
+                            <input type="checkbox" id="editProdFeatured" style="width: 18px; height: 18px;"> Feature as Best Seller
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-checkout">
+                        Save Product Changes <i class="fa-solid fa-floppy-disk"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4 id="footerStoreName">Sourabh Trading Company</h4>
+                <p style="font-size: 0.9rem; line-height: 1.6;" id="footerStoreTagline">Serving Raibag & Anekal since 1945 with premium groceries, pure oils, dals, dry fruits, pooja items, and household soaps at genuine wholesale prices.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Popular Categories</h4>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem;">
+                    <li> Sugar & Sweeteners</li>
+                    <li> Pure Edible Oils & Ghee</li>
+                    <li> Toor Dal, Moong & Pulses</li>
+                    <li> Bhimseni Camphor & Pooja Items</li>
+                    <li> Almonds, Cashews & Dry Fruits</li>
+                    <li> Surf Excel, Ariel & Detergents</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Shop</h4>
+                <p style="font-size: 0.9rem; display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                    <i class="fa-solid fa-phone" style="color: var(--gold-light);"></i> <span id="footerStorePhone">8746578568</span>
+                </p>
+                <p style="font-size: 0.9rem; display: flex; align-items: flex-start; gap: 8px;">
+                    <i class="fa-solid fa-location-dot" style="color: var(--gold-light); margin-top: 4px;"></i> <span id="footerStoreAddress">Near Anekal, Raibag, Karnataka - 591317</span>
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 <strong>Sourabh Trading Company</strong>. All Rights Reserved. Estd. 1945.</p>
+        </div>
+    </footer>
+
+    <!-- Custom JS Script -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
